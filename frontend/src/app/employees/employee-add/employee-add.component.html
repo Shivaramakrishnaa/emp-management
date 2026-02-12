@@ -1,0 +1,17 @@
+<h2>Add Employee</h2>
+
+<form (ngSubmit)="saveEmployee()">
+  <label>Name:</label><br>
+  <input type="text" [(ngModel)]="employee.name" name="name"><br><br>
+
+  <label>Email:</label><br>
+  <input type="email" [(ngModel)]="employee.email" name="email"><br><br>
+
+  <label>Department:</label><br>
+  <input type="text" [(ngModel)]="employee.department" name="department"><br><br>
+
+  <label>Salary:</label><br>
+  <input type="number" [(ngModel)]="employee.salary" name="salary"><br><br>
+
+  <button type="submit">Save</button>
+</form>

@@ -1,0 +1,82 @@
+<div class="container">
+  <h1 style="text-align:center">
+    Employee Management System
+  </h1>
+  <div class="top-buttons">
+    <button class="add-btn" (click)="showAdd()">Add Employee</button>
+    <button class="update-btn" (click)="showUpdate()">Update Employee</button>
+    <button class="delete-btn" (click)="showDelete()">Delete Employee</button>
+    <button class="get-btn" (click)="showGet()">Get Employee</button>
+  </div>
+  <br><br>
+
+  <hr>
+
+  <h2>Employee List</h2>
+
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Salary</th>
+    </tr>
+
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.id }}</td>
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.department }}</td>
+      <td>{{ emp.salary }}</td>
+    </tr>
+  </table>
+  <div *ngIf="currentAction === 'ADD'" class="form-section">
+    <h3>Add Employee</h3>
+    <input placeholder="Name" [(ngModel)]="employee.name"><br><br>
+    <input placeholder="Email" [(ngModel)]="employee.email"><br><br>
+    <input placeholder="Department" [(ngModel)]="employee.department"><br><br>
+    <input placeholder="Salary" type="number" [(ngModel)]="employee.salary"><br><br>
+
+    <button (click)="addEmployee()">Submit</button>
+  </div>
+
+  <div *ngIf="currentAction === 'UPDATE'" class="form-section">
+    <h3>Update Employee</h3>
+
+    <input placeholder="ID" [(ngModel)]="employee.id"><br><br>
+    <input placeholder="Name" [(ngModel)]="employee.name"><br><br>
+    <input placeholder="Email" [(ngModel)]="employee.email"><br><br>
+    <input placeholder="Department" [(ngModel)]="employee.department"><br><br>
+    <input placeholder="Salary" type="number" [(ngModel)]="employee.salary"><br><br>
+
+    <button (click)="updateEmployee()">Update</button>
+  </div>
+
+  <div *ngIf="currentAction === 'DELETE'" class="form-section">
+    <h3>Delete Employee</h3>
+
+    <input placeholder="Employee ID" [(ngModel)]="employeeIdInput"><br><br>
+    <button (click)="deleteEmployee()">Delete</button>
+  </div>
+
+  <div *ngIf="currentAction === 'GET'" class="form-section">
+    <h3>Get Employee By ID</h3>
+
+    <input placeholder="Employee ID" [(ngModel)]="employeeIdInput"><br><br>
+    <button (click)="getEmployeeById()">Get</button>
+
+    <div *ngIf="employee.id">
+      <p>ID: {{ employee.id }}</p>
+      <p>Name: {{ employee.name }}</p>
+      <p>Email: {{ employee.email }}</p>
+      <p>Department: {{ employee.department }}</p>
+      <p>Salary: {{ employee.salary }}</p>
+    </div>
+  </div>
+
+  <p *ngIf="employees.length === 0">
+    No employees found
+  </p> <br><br>
+
+</div>
